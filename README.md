@@ -16,6 +16,12 @@ resume utuh.
 
 ## Apa yang bergerak
 
+- **Layar loading** (kunjungan pertama per sesi browser): figur kecil berlari di ujung
+  progres, berhenti kalau loading tertahan, melambai di bendera, lalu layarnya terangkat.
+  Progresnya mengikuti loading yang nyata (HTML ter-parse, font, semua resource), tampil
+  1,7 sampai 3 detik, bisa di-skip dengan klik/tap atau tombol apa pun. Tanpa JavaScript
+  tidak pernah muncul. Untuk melihatnya lagi: buka `/?loader`. Untuk mematikannya: hapus
+  blok `<div class="ld">` beserta skrip di bawahnya, dan baris `<script>` kecil di `<head>`.
 - **Hero**: kolase kertas ikut gerakan mouse (parallax, mati di HP dan saat
   `prefers-reduced-motion`); dua tiket kertas berisi stack dan lama pengalaman.
 - **Work**: tombol panah membuka dialog detail proyek; isinya diambil dari timeline, jadi
