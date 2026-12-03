@@ -88,7 +88,8 @@ html.js-stairs .st-person{display:block;position:absolute;left:0;top:0;z-index:4
 }
 /* a section opened from its step: a full screen that grows from the walker */
 .screen{width:100%;max-width:none;height:100%;max-height:none;margin:0;padding:0;border:0;background:var(--cream);color:var(--ink);overflow:auto}
-.screen::backdrop{background:transparent}
+/* the project dialog blurs what is behind it; a screen does not (it would pop on and off around the circle) */
+.screen::backdrop{background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none}
 .screen[open]{animation:screen-in .6s cubic-bezier(.2,.8,.2,1)}
 .screen.closing{animation:screen-out .42s cubic-bezier(.4,0,.6,1) forwards}
 @keyframes screen-in{from{clip-path:circle(0 at var(--ox,50%) var(--oy,50%))}to{clip-path:circle(150vmax at var(--ox,50%) var(--oy,50%))}}
