@@ -279,9 +279,181 @@ dialog::backdrop{background:rgba(30,47,36,.5);backdrop-filter:blur(3px)}
   .label{color:#444}
   a{text-decoration:none;color:#000}
 }
+
+/* loader: first visit per session only. The head script adds html.ld-on, so without JS it never shows */
+.ld{display:none}
+html.ld-on{overflow:hidden}
+html.ld-on .ld{display:grid}
+.ld{--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;position:fixed;inset:0;z-index:200;place-items:center;background:var(--cream);color:var(--ink);cursor:pointer;transition:transform .8s cubic-bezier(.7,0,.2,1)}
+.ld::before{content:"";position:absolute;inset:0;background:var(--noise);opacity:.18;pointer-events:none}
+.ld.out{transform:translateY(-100%)}
+.ld.fast{transition-duration:.45s}
+.ld-brand{position:absolute;top:28px;left:32px;font:700 .95rem/1 var(--sans);letter-spacing:.32em}
+.ld-brand small{display:block;margin-top:6px;font:600 .55rem/1 var(--sans);letter-spacing:.2em;color:var(--muted)}
+.ld-skip{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);font:400 .72rem/1 var(--mono);color:var(--muted);white-space:nowrap}
+.ld-stage{position:relative;width:min(340px,72vw)}
+.ld-bar{position:relative;height:3px;border-radius:3px;background:rgba(30,47,36,.15)}
+.ld-fill{position:absolute;inset:0 auto 0 0;width:0;border-radius:3px;background:var(--forest)}
+.ld-runner{position:absolute;left:0;bottom:100%;width:64px;height:84px;margin-left:-32px;overflow:visible;will-change:transform}
+.ld-flag{position:absolute;right:-46px;bottom:100%;width:26px;height:44px;overflow:visible}
+.ld-flag .cloth{transform-box:fill-box;transform-origin:0 50%}
+.ld.done .ld-flag .cloth{animation:ld-flap .45s ease-in-out infinite alternate}
+@keyframes ld-flap{to{transform:skewY(-9deg) scaleX(.86)}}
+.ld-dust{position:absolute;bottom:1px;width:7px;height:7px;margin-left:-3.5px;border-radius:50%;background:rgba(30,47,36,.2);animation:ld-dust .55s ease-out forwards;pointer-events:none}
+@keyframes ld-dust{to{transform:translate(-14px,-6px) scale(2.2);opacity:0}}
+.ld-read{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-top:18px}
+.ld-pct{font:400 3.2rem/1 var(--serif);font-variant-numeric:tabular-nums}
+.ld-msg{font:400 .78rem/1.4 var(--mono);color:var(--muted);text-align:right}
+@media (min-width:700px){.ld-runner{width:78px;height:102.4px;margin-left:-39px}}
+@media (prefers-reduced-motion:reduce){.ld{transition:opacity .3s}.ld.out{transform:none;opacity:0}.ld-dust{display:none}.ld.done .ld-flag .cloth{animation:none}}
+@media print{.ld{display:none!important}}
 </style>
+<script>try{if(!sessionStorage.getItem('jl-loader')||/[?&]loader\b/.test(location.search))document.documentElement.classList.add('ld-on')}catch(e){}</script>
 </head>
 <body>
+<div class="ld" id="ld" role="progressbar" aria-label="Loading the site" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+  <div class="ld-brand">JULIA<small>SOFTWARE ENGINEER · JAKARTA</small></div>
+  <div class="ld-stage">
+    <div class="ld-bar" id="ld-bar">
+      <div class="ld-fill" id="ld-fill"></div>
+      <svg class="ld-flag" viewBox="0 0 26 44" aria-hidden="true">
+        <line x1="3" y1="44" x2="3" y2="3" stroke="#1E2F24" stroke-width="1.8" stroke-linecap="round"/>
+        <path class="cloth" d="M3.5 4 L23 10 L3.5 16 Z" fill="#C9673F" stroke="#1E2F24" stroke-width="1.2" stroke-linejoin="round"/>
+      </svg>
+      <svg class="ld-runner" id="ld-runner" viewBox="-32 -83 64 84" aria-hidden="true">
+        <g id="ld-body">
+          <g transform="translate(0,-33)"><g id="ld-thighB">
+            <line x1="0" y1="0" x2="0" y2="16.5" stroke="#3A4F41" stroke-width="5.6" stroke-linecap="round"/>
+            <g transform="translate(0,16.5)"><g id="ld-shinB">
+              <line x1="0" y1="0" x2="0" y2="15" stroke="#3A4F41" stroke-width="5" stroke-linecap="round"/>
+              <path d="M-1.6 15.4 h6.6" stroke="#141414" stroke-width="3.8" stroke-linecap="round"/>
+            </g></g>
+          </g></g>
+          <g transform="translate(0,-33)"><g id="ld-thighA">
+            <line x1="0" y1="0" x2="0" y2="16.5" stroke="#1E2F24" stroke-width="5.6" stroke-linecap="round"/>
+            <g transform="translate(0,16.5)"><g id="ld-shinA">
+              <line x1="0" y1="0" x2="0" y2="15" stroke="#1E2F24" stroke-width="5" stroke-linecap="round"/>
+              <path d="M-1.6 15.4 h6.6" stroke="#141414" stroke-width="3.8" stroke-linecap="round"/>
+            </g></g>
+          </g></g>
+          <g transform="translate(0,-34)"><g id="ld-upper">
+            <g transform="translate(0,-22)"><g id="ld-armB">
+              <line x1="0" y1="0" x2="0" y2="9.5" stroke="#1E2F24" stroke-width="5.6" stroke-linecap="round"/>
+              <line x1="0" y1="0" x2="0" y2="9.5" stroke="#E6E0D4" stroke-width="3.2" stroke-linecap="round"/>
+              <g transform="translate(0,9.5)"><g id="ld-foreB">
+                <line x1="0" y1="0" x2="0" y2="8.5" stroke="#1E2F24" stroke-width="5" stroke-linecap="round"/>
+                <line x1="0" y1="0" x2="0" y2="8.5" stroke="#E8CFA4" stroke-width="2.6" stroke-linecap="round"/>
+              </g></g>
+            </g></g>
+            <rect x="-2" y="-28.6" width="4.4" height="6.2" rx="1.6" fill="#FDE9C4" stroke="#1E2F24" stroke-width="1.2"/>
+            <path d="M-7 -24 Q-8.4 -24 -8.4 -22 L-8.8 0 Q-8.8 1.6 -7.2 1.6 L7.4 1.6 Q9 1.6 9 0 L8.4 -22 Q8.4 -24 7 -24 Z" fill="#FFFDF8" stroke="#1E2F24" stroke-width="1.6" stroke-linejoin="round"/>
+            <path d="M-3.2 -24 Q0.4 -20.6 3.8 -24" fill="none" stroke="#1E2F24" stroke-width="1.2" stroke-linecap="round"/>
+            <circle cx="1" cy="-34.5" r="8.3" fill="#FDE9C4" stroke="#1E2F24" stroke-width="1.6"/>
+            <path d="M-9.2 -27.6 C-11 -37 -6.5 -45.4 0.8 -45.4 C7.4 -45.4 10.6 -41.4 10.4 -37.2 C7 -39.8 3.6 -40.4 0.2 -39.2 C-1.8 -38.4 -2.6 -35.6 -2.8 -31.8 L-3 -27.4 C-5 -26.8 -7.6 -26.9 -9.2 -27.6 Z" fill="#141414"/>
+            <path d="M-4 -42.6 Q0 -44.6 4.4 -43.4" fill="none" stroke="#FFFFFF" stroke-width="1" stroke-linecap="round" opacity=".75"/>
+            <circle cx="3.4" cy="-34" r="1.1" fill="#1E2F24"/>
+            <circle cx="7.1" cy="-34" r="1.1" fill="#1E2F24"/>
+            <path d="M3.8 -30.7 Q5.5 -29.4 7.3 -30.9" fill="none" stroke="#1E2F24" stroke-width="1.1" stroke-linecap="round"/>
+            <g transform="translate(0,-22)"><g id="ld-armA">
+              <line x1="0" y1="0" x2="0" y2="9.5" stroke="#1E2F24" stroke-width="5.6" stroke-linecap="round"/>
+              <line x1="0" y1="0" x2="0" y2="9.5" stroke="#FFFDF8" stroke-width="3.2" stroke-linecap="round"/>
+              <g transform="translate(0,9.5)"><g id="ld-foreA">
+                <line x1="0" y1="0" x2="0" y2="8.5" stroke="#1E2F24" stroke-width="5" stroke-linecap="round"/>
+                <line x1="0" y1="0" x2="0" y2="8.5" stroke="#FDE9C4" stroke-width="2.6" stroke-linecap="round"/>
+              </g></g>
+            </g></g>
+          </g></g>
+        </g>
+      </svg>
+    </div>
+    <div class="ld-read"><span class="ld-pct" id="ld-pct">0%</span><span class="ld-msg" id="ld-msg">warming up the database…</span></div>
+  </div>
+  <div class="ld-skip">tap or click to skip</div>
+</div>
+<script>
+// The loader runs right after its own markup, so it moves from the first paint
+(() => {
+  const root = document.documentElement, $ = id => document.getElementById(id);
+  if (!root.classList.contains('ld-on')) return;
+  const ld = $('ld'), bar = $('ld-bar'), fill = $('ld-fill'), runner = $('ld-runner'), pct = $('ld-pct'), msg = $('ld-msg');
+  const J = Object.fromEntries(['thighA', 'shinA', 'thighB', 'shinB', 'armA', 'foreA', 'armB', 'foreB', 'upper', 'body'].map(k => [k, $('ld-' + k)]));
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // long enough to see the run, never longer than MAX even if something stalls
+  const MIN = reduce ? 500 : 1700, MAX = 3000;
+  const MESSAGES = [[0, 'warming up the database…'], [25, 'rewriting queries with CTEs…'], [55, 'migrating 120+ procedures…'], [85, 'almost there…'], [100, 'ready ✓']];
+  // real milestones: the page parsed, fonts ready, every eager resource loaded
+  let cap = 15;
+  const bump = v => { cap = Math.max(cap, v); };
+  document.addEventListener('DOMContentLoaded', () => bump(40));
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => bump(75));
+  addEventListener('load', () => bump(100));
+  const ease = k => k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+  // px travelled per full stride (two steps), matched to the leg swing so the feet don't skate
+  const stride = () => 66 * runner.clientWidth / 64;
+
+  const t0 = performance.now();
+  let last = t0, p = 0, prevX = 0, phase = 0, w = 0, side = 0, doneAt = null, skipped = false;
+  const rest = { thighA: 0, shinA: 0, thighB: 0, shinB: 0, armA: 4, foreA: -10, armB: -4, foreB: -10, lean: 0 };
+
+  function step(now) {
+    const t = now - t0, dt = Math.max(1, now - last);
+    const target = skipped || t > MAX ? 100 : Math.min(100 * ease(Math.min(1, t / MIN)), cap);
+    p += (target - p) * Math.min(1, dt / (skipped ? 50 : 120));
+    if (target - p < .4) p = target;
+    const x = bar.clientWidth * p / 100, dx = x - prevX;
+    prevX = x; last = now;
+    fill.style.width = p + '%';
+    runner.style.transform = `translateX(${x.toFixed(2)}px)`;
+    const moving = !reduce && dx / dt * 1000 > 8;
+    w += ((moving ? 1 : 0) - w) * Math.min(1, dt / 90);
+    phase += dx / stride();
+    pose(now);
+    const s = Math.sign(Math.sin(phase * 2 * Math.PI));
+    if (moving && s && s !== side) { side = s; puff(x); }
+    const r = Math.round(p);
+    pct.textContent = r + '%'; ld.setAttribute('aria-valuenow', r);
+    msg.textContent = MESSAGES.filter(m => p >= m[0]).pop()[1];
+    if (p >= 100 && doneAt == null) { doneAt = now; ld.classList.add('done'); }
+    return doneAt != null && now - doneAt > (skipped || reduce ? 120 : 650);
+  }
+
+  function pose(now) {
+    const th = phase * 2 * Math.PI, s = Math.sin(th), c = Math.cos(th);
+    const run = { thighA: 30 * s, shinA: 52 * Math.max(0, -c), thighB: -30 * s, shinB: 52 * Math.max(0, c),
+      armA: -30 * s, foreA: -62 - 12 * Math.max(0, -s), armB: 30 * s, foreB: -62 - 12 * Math.max(0, s), lean: 8 };
+    const waving = doneAt != null && !reduce && !skipped;
+    const target = waving
+      ? { thighA: 0, shinA: 0, thighB: 0, shinB: 0, armA: -95, foreA: -62 + 16 * Math.sin(now / 105), armB: -4, foreB: -10, lean: 0 }
+      : { thighA: 0, shinA: 0, thighB: 0, shinB: 0, armA: 4, foreA: -10, armB: -4, foreB: -10, lean: 0 };
+    for (const k in rest) rest[k] += (target[k] - rest[k]) * .2;
+    const a = k => w * run[k] + (1 - w) * rest[k];
+    for (const k of ['thighA', 'shinA', 'thighB', 'shinB', 'armA', 'foreA', 'armB', 'foreB']) J[k].setAttribute('transform', `rotate(${a(k).toFixed(2)})`);
+    J.upper.setAttribute('transform', `rotate(${a('lean').toFixed(2)})`);
+    // a small hop on arrival, then the forward hand waves (raised straight up, the big head would hide it)
+    const hop = waving && now - doneAt < 380 ? -7 * Math.sin(Math.PI * (now - doneAt) / 380) : 0;
+    const bob = w * -1.8 * (1 - Math.cos(2 * th)) / 2 + (1 - w) * -0.5 * (1 + Math.sin(now / 520)) / 2 + hop;
+    J.body.setAttribute('transform', `translate(0,${bob.toFixed(2)})`);
+  }
+
+  function puff(x) {
+    const d = document.createElement('span'); d.className = 'ld-dust'; d.style.left = (x - 6) + 'px';
+    bar.appendChild(d); setTimeout(() => d.remove(), 600);
+  }
+
+  function finish() {
+    try { sessionStorage.setItem('jl-loader', '1'); } catch (e) {}
+    // a skipped loader gets out of the way faster
+    ld.classList.add('out'); if (skipped) ld.classList.add('fast');
+    setTimeout(() => root.classList.remove('ld-on'), reduce ? 300 : skipped ? 470 : 820);
+  }
+
+  const skip = () => { if (!ld.classList.contains('out')) skipped = true; };
+  ld.addEventListener('click', skip);
+  addEventListener('keydown', skip);
+  const frame = now => { if (step(now)) finish(); else requestAnimationFrame(frame); };
+  requestAnimationFrame(frame);
+})();
+</script>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>

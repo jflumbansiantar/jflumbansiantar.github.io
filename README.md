@@ -16,14 +16,21 @@ resume utuh.
 
 ## Apa yang bergerak
 
+- **Layar loading** (kunjungan pertama per sesi browser): figur kecil berlari di ujung
+  progres, berhenti kalau loading tertahan, melambai di bendera, lalu layarnya terangkat.
+  Progresnya mengikuti loading yang nyata (HTML ter-parse, font, semua resource), tampil
+  1,7 sampai 3 detik, bisa di-skip dengan klik/tap atau tombol apa pun. Tanpa JavaScript
+  tidak pernah muncul. Untuk melihatnya lagi: buka `/?loader`. Untuk mematikannya: hapus
+  blok `<div class="ld">` beserta skrip di bawahnya, dan baris `<script>` kecil di `<head>`.
 - **Hero**: kolase kertas ikut gerakan mouse (parallax, mati di HP dan saat
   `prefers-reduced-motion`); dua tiket kertas berisi stack dan lama pengalaman.
-- **Work**: tombol panah membuka dialog detail proyek; isinya diambil dari timeline, jadi
-  satu sumber. Kartu hamora-on membuka tautan luar.
+- **Work**: empat kartu dalam satu baris; tombol panah membuka dialog detail proyek (isinya
+  diambil dari timeline, jadi satu sumber), kartu hamora-on membuka tautan luar. Tepat di
+  bawahnya ada peta karier: garis berkelok SVG yang menggambar dirinya saat masuk layar,
+  dengan lima perhentian yang membuka perusahaan itu di akordeon Experience. Di HP dan
+  saat print, peta disembunyikan.
 - **Skills**: klik chip menyorot proyek di Experience yang memakainya.
-- **Experience**: peta karier, garis berkelok SVG yang menggambar dirinya saat masuk layar,
-  lima perhentian yang membuka perusahaan itu di akordeon. Di HP dan saat print, peta
-  disembunyikan dan akordeon berdiri sendiri.
+- **Experience**: akordeon per perusahaan, proyek di dalamnya.
 - Bagian-bagian muncul saat di-scroll (IntersectionObserver); nav menandai bagian aktif.
 
 ## Mengubah isi
@@ -38,7 +45,7 @@ Semua teks ada di `index.html`:
   membuka tautan luar.
 - **Skills**: chip di `<section id="skills">`, dicocokkan ke baris `.tech` tiap proyek;
   `data-match` untuk pola khusus, mis. `C#` → `.NET`.
-- **Experience**: perhentian peta di `<div class="journey">` (`<a class="stop" href="#job-…">`,
+- **Peta karier** (di bawah Work): perhentian di `<div class="journey">` (`<a class="stop" href="#job-…">`,
   posisi dalam persen; garisnya `<path>` di viewBox 1000×420, satu ruas per perhentian agar
   tidak melintasi label). Perusahaan di `<details class="job" id="job-…">`, proyek di
   `<div class="proj" id="p-…">`.
